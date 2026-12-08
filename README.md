@@ -11,6 +11,7 @@
 │   ├── METHODOLOGY.md
 │   └── COURSE_NOTES.md  # 课程讲义式方法笔记
 ├── results/jaccard_recommendations.csv  # 输出示例
+├── data/sample/            # 随仓库附带的练习数据与在线预览
 └── requirements.txt
 ```
 
@@ -18,7 +19,25 @@
 
 脚本按相对路径读取项目根下的 `hotel_review_data_mini.csv`，请在**项目根目录**运行脚本。
 
-> **本仓库不附带任何原始数据、密钥或个人身份信息。** 数据来源、字段口径、获取方式与处理说明见 [`docs/DATA.md`](docs/DATA.md)。
+> **随仓库附带的练习数据已脱敏、合成或来自公开数据集，不含任何个人身份信息、密钥或隐私内容。** 数据来源、字段含义、文件格式与注意事项见 [`docs/DATA.md`](docs/DATA.md)，下载入口见下方「练习数据」。
+
+## 练习数据 · 查看 / 下载
+
+本仓库附带可直接用于练习的数据。在 GitHub 上点开 CSV 可**在线查看表格**，进入文件详情页后用 `Raw` 或 `Download` **下载**；也可以 `git clone` 整个仓库一次性取回。
+
+| 文件 | 格式 | 规模 | 大小 | 性质 |
+|---|---|---|---|---|
+| [`data/sample/hotel_preview_200.csv`](data/sample/hotel_preview_200.csv) | CSV | 200 行 × 12 列 | 15 KB | 在线预览（前 200 行） |
+| [`data/sample/hotel_review_data_mini.csv`](data/sample/hotel_review_data_mini.csv) | CSV | 5000 行 × 12 列 | 368 KB | 脱敏抽样（userid 已匿名化） |
+
+清单与合规说明见 [`data/sample/README.md`](data/sample/README.md)，完整字段字典见 [`docs/DATA.md`](docs/DATA.md)。
+
+### 放到脚本能读的位置
+
+```bash
+cp data/sample/hotel_review_data_mini.csv ./hotel_review_data_mini.csv
+python src/eda_hotel_reviews.py
+```
 
 ## 运行 / 使用
 
